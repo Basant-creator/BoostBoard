@@ -1,0 +1,190 @@
+body{
+  font-family:'Montserrat', sans-serif ;
+  margin: 0;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    height: 26px;
+    display: flex;
+    justify-content: space-around;
+    background-color:rgb(71, 80, 77);
+    padding: 1em;
+    
+}
+
+  .user-icon-container {
+    position: absolute;
+    top: 5px;
+    right: 10px;
+  }
+.Sign-Up {
+    all: unset; 
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    cursor: pointer;
+  }
+
+  
+  .Sign-Up img {
+    width: 40px;
+    height: 40px;
+    display: block;
+  }
+
+  
+  .Sign-Up:hover img {
+    opacity: 0.8;
+  }
+  .Logo{
+    width: 70px;
+    height: 70px;
+    display:block;
+    position: absolute;
+    top: -3px;
+    left: 10px;
+  }
+  .dropdown {
+    display: none; 
+    position: absolute;
+    top: 40px;
+    right: 0;
+    background-color: rgb(255, 255, 255);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    min-width: 150px;
+    z-index: 1000;
+    font-family:'Montserrat', sans-serif ;
+  }
+
+  .dropdown a {
+    display: block;
+    padding: 10px 15px;
+    text-decoration: none;
+    color: black;
+    transition: background-color 0.2s;
+  }
+
+  .dropdown a:hover {
+    background-color: #d2faf1;
+    
+  }
+  .Sign-Up:hover .dropdown
+    {
+    display: block;
+    transition-delay: 1.0s;
+  }
+  
+  .dropdown:hover {
+    display: block;
+    transition-delay: 3.0s;
+    
+  }
+  .Main-BG{
+    max-width: 100%;  
+    max-height: 100%; 
+    height: auto;     
+    width: auto;      
+    object-fit: cover;
+    overflow:hidden
+  }
+  .content{
+    width: 100%;
+    position:absolute;
+    text-align: left;
+    color: black;
+    transform: translateY(-240%);
+    justify-content: center;
+    align-items: center;
+    display: flex;
+  }
+  .content h1{
+    font-size: 80px;
+    font-family:'Montserrat', sans-serif;
+    font-style: inherit;
+    letter-spacing: 8px;
+    font-weight: bold;
+    transform: translate(4%);
+    color:rgb(43, 53, 50);
+  }
+  .content h5{
+    font-size: 30px;
+    font-family:'Montserrat', sans-serif;
+    font-style: inherit;
+    letter-spacing: 4.5px;
+    font-weight: 550;
+    width: 50%;
+    position:absolute;
+    text-align: left;
+    color: rgb(43, 53, 50);
+    transform: translate(-6%, 210%);
+    justify-content: center;
+    align-items: center;
+    display: flex;
+  }
+  .creator{
+    position: absolute;
+    text-align: left;
+    transform: rotate(-90deg);
+    bottom: -220px;
+    left:-10px;
+    font-weight: 250;
+    color: rgb(24, 22, 22);
+
+  }
+  .myname{
+    position: absolute;
+    text-align: left;
+    transform: rotate(-90deg);
+    bottom: -73px;
+    left: -77px;
+    font-weight:550;
+    letter-spacing: 3.5px;
+    font-family:'Montserrat', sans-serif;
+    color: rgb(31, 41, 38);
+  }
+  .card_container{
+    display: flex;
+    gap: 20px;
+  }
+  .card {
+    width: 400px;
+    padding: 20px;
+    border-radius: 10px;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    transition: max-height 0.3s ease, box-shadow 0.7s ease;
+    max-height: 200px; 
+  }
+  
+  .card:hover {
+    max-height: 350px; 
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+  }
+  
+  .card_content {
+    z-index: 1;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 450;
+    font-style: inherit; 
+  }
+  
+  .hover-info {
+    margin-top: 15px;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: opacity 1.3s ease, max-height 0.3s ease;
+    font-family:  "Roboto", sans-serif;
+    font-weight: 350;
+    letter-spacing: 1px;
+  }
+  
+  .card:hover .hover-info {
+    opacity: 2;
+    max-height: 100px;
+}
