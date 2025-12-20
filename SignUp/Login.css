@@ -1,0 +1,65 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body, html {
+    
+    font-family: Arial, sans-serif;
+}
+.background {
+background-image: url('Images/5291450.jpg');
+background-size: cover;
+background-position: center;
+display: flex;
+align-items: center;
+justify-content: center;
+height: 100vh;
+
+}
+h2{
+font-family: 'Montserrat', sans-serif;
+
+}
+.signup-box {
+background-color: rgba(255, 255, 255, 0.384);
+padding: 2rem;
+width: 90%;
+max-width: 400px;
+border-radius: 10px;
+box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+text-align: center;
+}
+
+.signup-box h2 {
+margin-bottom: 1rem;
+color: #333;
+}
+
+.signup-box input[type="text"],
+.signup-box input[type="email"],
+.signup-box input[type="password"] {
+width: 100%;
+padding: 0.8rem;
+margin: 0.5rem 0;
+border-radius: 5px;
+border: 1px solid #ccc;
+}
+
+.signup-box button {
+width: 100%;
+padding: 0.8rem;
+margin-top: 1rem;
+background-color: #3700ff;
+color: #fff;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+font-size: 1rem;
+font-family: 'Montserrat', sans-serif;
+}
+
+.signup-box button:hover {
+background-color: #00bcd4;
+}
