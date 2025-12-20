@@ -84,9 +84,7 @@ function refreshCalendarEvents() {
 // UI FUNCTIONS - SIDEBAR & NAVIGATION
 // ===============================================
 
-/**
- * Toggle sidebar collapse/expand state
- */
+// Toggle sidebar collapse/expand state
 function toggleSidebar() {
   const sidebar = document.getElementById('sidebar');
   const mainContent = document.getElementById('mainContent');
@@ -102,9 +100,7 @@ function toggleSidebar() {
   }
 }
 
-/**
- * Show dashboard and toggle calendar visibility
- */
+// Show dashboard and toggle calendar visibility
 function showDashboard() {
   const contentDiv = document.querySelector('.content');
   const calendarEl = document.getElementById('calendar');
@@ -128,9 +124,8 @@ function showDashboard() {
 // TASK MANAGEMENT - CREATE, READ, DELETE
 // ===============================================
 
-/**
- * Load all tasks from localStorage and display them
- */
+// Load all tasks from localStorage and display them
+
 function loadTasksFromLocalStorage() {
   const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
   taskCount = tasks.length > 0 ? Math.max(...tasks.map(t => t.id)) : 0;
@@ -140,9 +135,7 @@ function loadTasksFromLocalStorage() {
   });
 }
 
-/**
- * Render a single task item in the sidebar
- */
+// Render a single task item in the sidebar
 function renderTaskItem(task) {
   const taskItem = document.createElement('li');
   taskItem.setAttribute('id', `task-${task.id}`);
@@ -161,9 +154,7 @@ function renderTaskItem(task) {
   document.getElementById('taskList').appendChild(taskItem);
 }
 
-/**
- * Add a new task with name and date
- */
+// Add a new task with name and date
 function addTask() {
   // Get task name from user
   const taskName = prompt("Enter task name:");
@@ -194,9 +185,7 @@ function addTask() {
   addEventToCalendar(taskName, taskDate);
 }
 
-/**
- * Determine the year for the task date (current or next year)
- */
+// Determine the year for the task date (current or next year)
 function getTaskDateWithYear(taskDateInput) {
   const today = new Date();
   const currentYear = today.getFullYear();
@@ -219,9 +208,7 @@ function getTaskDateWithYear(taskDateInput) {
   return taskDate;
 }
 
-/**
- * Create a task element DOM
- */
+// Create a task element DOM
 function createTaskElement(taskId, taskName) {
   const taskItem = document.createElement('li');
   taskItem.setAttribute('id', `task-${taskId}`);
@@ -240,9 +227,7 @@ function createTaskElement(taskId, taskName) {
   return taskItem;
 }
 
-/**
- * Delete a task by ID
- */
+// Delete a task by ID
 function deleteTask(taskId) {
   // Remove from DOM
   const task = document.getElementById(`task-${taskId}`);
@@ -257,9 +242,8 @@ function deleteTask(taskId) {
   refreshCalendarEvents();
 }
 
-/**
- * Show task details and manage subtasks
- */
+
+// Show task details and manage subtasks
 function showTask(taskId) {
   const contentDiv = document.querySelector('.content');
   const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
@@ -296,9 +280,7 @@ function showTask(taskId) {
 // SUBTASK MANAGEMENT
 // ===============================================
 
-/**
- * Render a single subtask item
- */
+// Render a single subtask item
 function renderSubtaskItem(container, taskId, subtask) {
   const subtaskItem = document.createElement('li');
   subtaskItem.classList.add('subtask-item');
@@ -309,9 +291,8 @@ function renderSubtaskItem(container, taskId, subtask) {
   container.appendChild(subtaskItem);
 }
 
-/**
- * Add a new subtask to a task
- */
+
+// Add a new subtask to a task
 function addSubtask(taskId) {
   const subtaskName = prompt("Enter subtask name:");
   if (!subtaskName) return;
@@ -335,9 +316,8 @@ function addSubtask(taskId) {
   }
 }
 
-/**
- * Update subtask completion status
- */
+
+// Update subtask completion status
 function updateSubtaskStatus(taskId, subtaskId) {
   const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
   const task = tasks.find(t => t.id === taskId);
@@ -355,9 +335,7 @@ function updateSubtaskStatus(taskId, subtaskId) {
 // DROPDOWN MENU FUNCTIONS
 // ===============================================
 
-/**
- * Toggle dropdown menu visibility
- */
+// Toggle dropdown menu visibility  
 function toggleDropdown(button) {
   const menu = button.nextElementSibling;
   menu.classList.toggle('show');
@@ -372,16 +350,11 @@ function toggleDropdown(button) {
 // LOCAL STORAGE FUNCTIONS
 // ===============================================
 
-/**
- * Save all tasks to localStorage
- */
+// Save all tasks to localStorage
 function saveTasksToLocalStorage(tasks) {
   localStorage.setItem('tasks', JSON.stringify(tasks));
 }
-
-/**
- * Save a single task to localStorage
- */
+// Save a single task to localStorage
 function saveTaskToLocalStorage(taskName, taskDate) {
   const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
   const newTask = {
