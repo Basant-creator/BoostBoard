@@ -8,24 +8,16 @@ let calendar;
 // INITIALIZATION & EVENT LISTENERS
 // ===============================================
 
-/**
- * Initialize calendar on page load
- */
+//Initialize calendar on page load
 document.addEventListener('DOMContentLoaded', initializeCalendar);
 
-/**
- * Load tasks from localStorage when page loads
- */
+
+ //Load tasks from localStorage when page loads
 window.addEventListener('load', loadTasksFromLocalStorage);
 
-/**
- * Close dropdown menus when clicking outside
- */
+ //Close dropdown menus when clicking outside
 document.addEventListener('click', handleOutsideDropdownClick);
-
-/**
- * Handle clicks outside dropdown menus
- */
+ // Handle clicks outside dropdown menus
 function handleOutsideDropdownClick(event) {
   document.querySelectorAll('.dropdown-menu').forEach(menu => {
     if (!menu.contains(event.target) && !menu.previousElementSibling.contains(event.target)) {
@@ -38,9 +30,7 @@ function handleOutsideDropdownClick(event) {
 // CALENDAR FUNCTIONS
 // ===============================================
 
-/**
- * Initialize the calendar with FullCalendar
- */
+// Initialize the calendar with FullCalendar
 function initializeCalendar() {
   const calendarEl = document.getElementById('calendar');
 
@@ -60,9 +50,7 @@ function initializeCalendar() {
   calendar.render();
 }
 
-/**
- * Load events from localStorage for calendar
- */
+// Load events from localStorage for calendar
 function loadEventsFromLocalStorage() {
   const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
   return tasks.filter(task => task.date).map(task => ({
@@ -72,9 +60,8 @@ function loadEventsFromLocalStorage() {
   }));
 }
 
-/**
- * Add event to calendar
- */
+
+// Add event to calendar
 function addEventToCalendar(taskName, date) {
   if (calendar) {
     calendar.addEvent({
@@ -85,9 +72,7 @@ function addEventToCalendar(taskName, date) {
   }
 }
 
-/**
- * Refresh calendar events from localStorage
- */
+// Refresh calendar events from localStorage
 function refreshCalendarEvents() {
   if (calendar) {
     calendar.removeAllEvents();
