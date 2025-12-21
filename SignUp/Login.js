@@ -1,21 +1,17 @@
 document.getElementById("loginForm").addEventListener("submit", function (e) {
     e.preventDefault();
 
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value.trim();
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
 
-    const users = JSON.parse(localStorage.getItem("users")) || [];
+    const storedEmail = localStorage.getItem("email");
+    const storedPassword = localStorage.getItem("password");
 
-    const user = users.find(
-        u => u.email === email && u.password === password
-    );
-
-    if (!user) {
+    if (storedEmail === email && storedPassword === password) {
+        alert("Login successful!");
+        window.location.href = "../Profile/Profile.html";
+    } else {
         alert("Invalid email or password");
         return;
     }
-
-    localStorage.setItem("currentUser", user.id);
-
-    window.location.href = "../Profile/Profile.html";
 });
