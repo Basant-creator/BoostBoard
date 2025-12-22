@@ -4,37 +4,37 @@ body{
 }
 
 nav ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    height: 26px;
-    display: flex;
-    justify-content: space-around;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  height: 26px;
+  display: flex;
+  justify-content: space-around;
     background-color:rgb(71, 80, 77);
     padding: 1em;
     
-}
-
+  }
+  
   .user-icon-container {
     position: absolute;
     top: 5px;
     right: 10px;
   }
-.Sign-Up {
+  .Sign-Up {
     all: unset; 
     position: absolute;
     top: 10px;
     right: 10px;
     cursor: pointer;
   }
-
+  
   
   .Sign-Up img {
     width: 40px;
     height: 40px;
     display: block;
   }
-
+  
   
   .Sign-Up:hover img {
     opacity: 0.8;
@@ -59,7 +59,7 @@ nav ul {
     z-index: 1000;
     font-family:'Montserrat', sans-serif ;
   }
-
+  
   .dropdown a {
     display: block;
     padding: 10px 15px;
@@ -67,13 +67,13 @@ nav ul {
     color: black;
     transition: background-color 0.2s;
   }
-
+  
   .dropdown a:hover {
     background-color: #d2faf1;
     
   }
   .Sign-Up:hover .dropdown
-    {
+  {
     display: block;
     transition-delay: 1.0s;
   }
@@ -96,19 +96,23 @@ nav ul {
     position:absolute;
     text-align: left;
     color: black;
-    transform: translateY(-240%);
+    transform: translateY(-170%);
     justify-content: center;
-    align-items: center;
     display: flex;
+    align-items: center;
+  }
+  #B-Logo{
+    font-size: 210px;
+    line-height: 1;
+    margin-right: -10px; /* controlled overlap */
+    position: relative;
   }
   .content h1{
-    font-size: 80px;
-    font-family:'Montserrat', sans-serif;
-    font-style: inherit;
+    font-size: 85px;
+    font-family: 'Montserrat', sans-serif;
     letter-spacing: 8px;
     font-weight: bold;
-    transform: translate(4%);
-    color:rgb(43, 53, 50);
+    color: rgb(43, 53, 50);
   }
   .content h5{
     font-size: 30px;
