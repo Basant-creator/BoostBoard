@@ -3,6 +3,7 @@
 // ===============================================
 let taskCount = 0;
 let calendar;
+let currentUserId = sessionStorage.getItem("currentUserId") || localStorage.getItem("userId");
 
 // ===============================================
 // INITIALIZATION & EVENT LISTENERS
@@ -52,7 +53,8 @@ function initializeCalendar() {
 
 // Load events from localStorage for calendar
 function loadEventsFromLocalStorage() {
-  const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+  const taskKey = `tasks_${currentUserId}`;
+  const tasks = JSON.parse(localStorage.getItem(taskKey)) || [];
   return tasks.filter(task => task.date).map(task => ({
     title: task.name,
     start: task.date,
@@ -127,7 +129,8 @@ function showDashboard() {
 // Load all tasks from localStorage and display them
 
 function loadTasksFromLocalStorage() {
-  const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+  const taskKey = `tasks_${currentUserId}`;
+  const tasks = JSON.parse(localStorage.getItem(taskKey)) || [];
   taskCount = tasks.length > 0 ? Math.max(...tasks.map(t => t.id)) : 0;
 
   tasks.forEach(task => {
@@ -234,7 +237,8 @@ function deleteTask(taskId) {
   if (task) task.remove();
 
   // Remove from localStorage
-  const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+  const taskKey = `tasks_${currentUserId}`;
+  const tasks = JSON.parse(localStorage.getItem(taskKey)) || [];
   const updatedTasks = tasks.filter(t => t.id !== taskId);
   saveTasksToLocalStorage(updatedTasks);
 
@@ -246,7 +250,8 @@ function deleteTask(taskId) {
 // Show task details and manage subtasks
 function showTask(taskId) {
   const contentDiv = document.querySelector('.content');
-  const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+  const taskKey = `tasks_${currentUserId}`;
+  const tasks = JSON.parse(localStorage.getItem(taskKey)) || [];
   const task = tasks.find(t => t.id === taskId);
 
   if (!task) {
@@ -308,7 +313,8 @@ function addSubtask(taskId) {
   document.getElementById(`subtasks-${taskId}`).appendChild(subtaskItem);
 
   // Save to localStorage
-  const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+  const taskKey = `tasks_${currentUserId}`;
+  const tasks = JSON.parse(localStorage.getItem(taskKey)) || [];
   const task = tasks.find(t => t.id === taskId);
   if (task) {
     task.subtasks.push({ id: subtaskId, name: subtaskName, completed: false });
@@ -319,7 +325,8 @@ function addSubtask(taskId) {
 
 // Update subtask completion status
 function updateSubtaskStatus(taskId, subtaskId) {
-  const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+  const taskKey = `tasks_${currentUserId}`;
+  const tasks = JSON.parse(localStorage.getItem(taskKey)) || [];
   const task = tasks.find(t => t.id === taskId);
 
   if (task) {
@@ -352,11 +359,13 @@ function toggleDropdown(button) {
 
 // Save all tasks to localStorage
 function saveTasksToLocalStorage(tasks) {
-  localStorage.setItem('tasks', JSON.stringify(tasks));
+  const taskKey = `tasks_${currentUserId}`;
+  localStorage.setItem(taskKey, JSON.stringify(tasks));
 }
 // Save a single task to localStorage
 function saveTaskToLocalStorage(taskName, taskDate) {
-  const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+  const taskKey = `tasks_${currentUserId}`;
+  const tasks = JSON.parse(localStorage.getItem(taskKey)) || [];
   const newTask = {
     id: taskCount,
     name: taskName,

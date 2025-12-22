@@ -4,10 +4,16 @@ document.getElementById("loginForm").addEventListener("submit", function (e) {
     const email = document.getElementById("email").value;
     const password = document.getElementById("password").value;
 
-    const storedEmail = localStorage.getItem("email");
-    const storedPassword = localStorage.getItem("password");
+    // Load all users from localStorage
+    const users = JSON.parse(localStorage.getItem("users")) || [];
 
-    if (storedEmail === email && storedPassword === password) {
+    // Find user by email and password
+    const user = users.find(u => u.email === email && u.password === password);
+
+    if (user) {
+        // Store the current logged-in userId in sessionStorage
+        sessionStorage.setItem("currentUserId", user.userId);
+        
         alert("Login successful!");
         window.location.href = "../Profile/Profile.html";
     } else {
